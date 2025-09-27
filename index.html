@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SENDY PUBLIC</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #000000;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .login-container {
+      background: rgb(0, 0, 0);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px #8D309B;);
+      width: 300px;
+      align-items: center;
+      text-align: center;
+    }
+   
+     .login-container img {
+      max-width: 190px;
+      width: 100%;
+      border-radius: 12px;
+    }
+   
+    .login-container:hover {
+      transform: scale(1.03);
+      border-color: #FFFFFF;
+    }
+
+    .login-container h2 {
+      margin-bottom: 1rem;
+      color: #FFFFFF;
+    }
+
+    .login-container p {
+      color: #FFFFFF;
+      margin-bottom: 2rem;
+    }
+    .login-container input {
+      width: 15rem;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #FFFFFF;
+    }
+    .login-container button {
+      width: 15rem;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #000000, #FFFFFF);
+      color: #FFFFFF;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .login-container button:hover {
+      background: #FF0000;
+    }
+    input {
+  margin: 10px auto;
+  padding: 15px;
+  border-radius: 8px;
+  background: #000000;
+  box-shadow: 0 10px 25px #8D309B;);
+  color: #FFFFFF;
+  border: none;
+  width: 80%;
+  font-size: 1.2rem;
+}
+select, button {
+    .error {
+      color: white;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <img src="https://files.catbox.moe/nyp0eg.jpg" class="logo"/>
+    <h2>LOGIN APK BUG</h2>
+    <p>-By SendyHost</p>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">LOGIN</button>
+    <p id="error" class="error"></p>
+  </div>
+
+  <script>
+    function login() {
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+      const errorMsg = document.getElementById("error");
+
+     // Nusantara Message: Daftar Akun Member
+      const accounts = {
+        "sendy": "1",
+        "free": "free"
+      };
+
+      if (accounts[user] && accounts[user] === pass) {
+        alert("Login berhasil! Selamat datang " + user);
+        window.location.href = "sendy(Copy).html";
+      } else {
+        errorMsg.textContent = "SALAH,MOHON TANYA KE @sendyhostt";
+      }
+      }
+  </script>
+</body>
+</html>
+

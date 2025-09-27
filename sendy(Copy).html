@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sendy PURPLE</title>
+  <style>
+  body {
+  background-color: black;
+  font-family:Roboto;
+  color: #DF41FA;
+  text-align: center;
+}
+
+.header {
+      background: #FFFFFF, #FFFFFF
+      padding: 1rem 5%;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+    
+.container {
+  margin-top: 120px;
+  font-size: 2.5rem;
+}
+
+input {
+  margin: 30px auto;
+  padding: 20px;
+  border-radius: 8px;
+  background: #000000;
+  box-shadow: 0 10px 25px #8D309B;);
+  color: #FFFFFF;
+  border: none;
+  width: 80%;
+  font-size: 2.1rem;
+}
+
+select, button {
+  display: block;
+  margin: 30px auto;
+  padding: 20px;
+  color: #FFFFFF;
+  background: #000000;
+  box-shadow: 0 10px 25px #8D309B;);
+  border-radius: 8px;
+  border: none;
+  width: 80%;
+  font-size: 2.1rem;
+}
+
+button {
+  background: #a100ff;
+  color: white;
+  font-weight: bold;
+}
+ 
+.papab {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #000000;
+      border-radius: 19px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 25px #8D309B;);
+      font-size: 2.1rem;
+    }
+    
+.papan {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #8D309B;
+      border-radius: 40px;
+      backdrop-filter: blur(100px);
+      box-shadow: 0 10px 25px #000000;);
+      font-size: 2.1rem;
+    }
+    
+ .papan p {
+      font-size: 2.1rem;
+      font-family:Roboto;
+      color: #FFFFFF;
+      text-align: center;
+    }
+    
+ img {
+      max-width: 300px;
+      width: 100%;
+      border-radius: 12px
+      box-shadow: 0 10px 25px #8D309B;);
+    }
+    
+ .logo {
+      font-size: 2.9rem;
+      font-weight: 700;
+      display: flex;
+      border-radius: 30px;
+      gap: 10px;
+      font-family: 'Montserrat', sans-serif;
+      background: #FFFFFF;
+      box-shadow: 0 10px 30px #8D309B;);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+</style>
+</head>
+<body>
+    <header>
+    <div class="logo">
+      <i class="fas fa-whatsapp"></i>
+      PURPLE THE SDY
+    </div>
+  </header>
+
+   <div class="papan">
+    <img src="https://files.catbox.moe/nyp0eg.jpg" class="img"/>
+    <h1>BUG WHATSAPP</h1>
+    <p>Role: User Biasa • Exp: 2025-10-07</p>
+    </div>
+  
+  <div class="papab">
+    <p>Target Number</p>
+    <input type="number" id="target" placeholder="Nomor Target 62xxxx ">
+    <p>Select Bug</p>
+    <select id="bug-type">
+      <option>Crash Infinity</option>
+      <option>ForceCloce</option>
+      <option>Bug Freeze</option>
+      <option>DelayLag Hard</option>
+    </select>
+    <button id="sendBtn">▶Kirim Bug</button>
+  </div>
+  <script>
+  document.getElementById("sendBtn")?.addEventListener("click", () => {
+  const target = document.getElementById("target").value;
+  const bug = document.getElementById("bug-type").value;
+  fetch("/api/crash", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ target })
+  })
+  .then(res => res.json())
+  .then(data => alert(data.message))
+  .catch(err => alert("𝗕𝗨𝗚 𝗕𝗘𝗥𝗛𝗔𝗦𝗜𝗟 𝗗𝗜𝗞𝗜𝗥𝗜𝗠"));
+});
+
+const express = require("express");
+const fs = require("fs");
+const crypto = require("crypto");
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.use(express.json());
+app.use(express.static("public"));
+
+const loadUsers = () => JSON.parse(fs.readFileSync("./users.json", "utf8"));
+const saveUsers = (data) => fs.writeFileSync("./users.json", JSON.stringify(data, null, 2));
+
+app.post("/api/add-user", (req, res) => {
+  const { phone, Role } = req.body;
+  const users = loadUsers();
+  users.push({ phone, Role });
+  saveUsers(users);
+  res.json({ success: true, message: "User added." });
+});
+
+app.post("/api/add-admin", (req, res) => {
+  const { phone } = req.body;
+  const users = loadUsers();
+  users.push({ phone, Role: "admin" });
+  saveUsers(users);
+  res.json({ success: true, message: "Admin added." });
+});
+
+app.post("/api/change-Role", (req, res) => {
+  const { phone, newRole } = req.body;
+  const users = loadUsers();
+  const user = users.find(u => u.phone === phone);
+  if (user) {
+    user.Role = newRole;
+    saveUsers(users);
+    res.json({ success: true, message: "Role updated." });
+  } else {
+    res.status(404).json({ success: false, message: "User not found." });
+  }
+});
+
+// TARO FUNCTIONMY
+
+//BATES FUNCTION 
+
+app.post("/api/crash", async (req, res) => {
+  const { target } = req.body;
+  if (!target) {
+    return res.status(400).json({ success: false, message: "Target number is required." });
+  }
+
+  try {
+    await InvisibleHome(target, {}); // Dummy sock untuk testing lokal //InvisibleHome ubah ke nama asyn functionnya
+    res.json({ success: true, message: `Bug terkirim ke ${target}` });
+  } catch (err) {
+    res.status(500).json({ success: false, message: "Gagal kirim bug", error: err.message });
+  }
+});
+
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+</script>
+</body>
+</html>
